@@ -68,7 +68,7 @@
                   </div>
 
                   <div class="mb-3 col-md-6">
-                    <label for="email" class="form-label">Correo electrónico</label>
+                    <label for="email" class="form-label">Correo electrónico *</label>
                     <input type="email" id="email" name="email" class="form-control" autocomplete="email" required
                       minlength="5" maxlength="254"  title="Correo, con longitud mínima de 5 y maxima de
                       254">
@@ -76,21 +76,21 @@
                   </div>
 
                   <div class="mb-3 col-md-6">
-                    <label for="remail" class="form-label">Repite el correo</label>
+                    <label for="remail" class="form-label">Repite el correo *</label>
                     <input type="email" id="email2" class="form-control" autocomplete="email" required minlength="5"
                       maxlength="254"  title="Repetir email, con mismas restricciones que antes">
                     <div class="invalid-feedback"></div>
                   </div>
 
                   <div class="mb-3 col-md-6">
-                    <label for="telefono" class="form-label">Teléfono</label>
+                    <label for="telefono" class="form-label">Teléfono </label>
                     <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="telefono" required minlength="9"
                       maxlength="9" pattern="[6789][0-9]{8}"  title="Telefono">
                     <div class="invalid-feedback"></div>
                   </div>
 
                   <div class="mb-3 col-md-6">
-                    <label for="nacimiento" class="form-label">Fecha de nacimiento</label>
+                    <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
                     <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="nacimiento"
                       required min="1940-01-01" maxlength="2010-12-31" pattern="">
                     <div class="invalid-feedback"></div>
@@ -105,7 +105,7 @@
                 <div class="row">
                   <!-- EL MODELO: un campo completo, con sus atributos de validación (ejercicio 2) -->
                   <div class="mb-3  col-md-6">
-                    <label for="modalidad" class="form-label">Modalidad</label>
+                    <label for="modalidad" class="form-label">Modalidad *</label>
                     <select id="modalidad" name="modalidad" class="form-select" required>
                       <option value="">Selecciona una modalidad</option>
                       <option value="presencial">Presencial</option>
@@ -115,7 +115,7 @@
                   </div>
 
                   <div class="mb-3  col-md-6">
-                    <label for="modalidad" class="form-label">Modalidad</label>
+                    <label for="modalidad" class="form-label">Taller *</label>
                     <div class="form-check">
                       <input type="radio" id="taller1" name="taller" value="html" class="form-check-input" required>
                       <label for="taller1" class="form-check-label">HTML</label>
@@ -149,7 +149,7 @@
                   <div class="form-check">
                     <input type="checkbox" id="condiciones" name="condiciones" class="form-check-input" value="si">
                     <label for="condiciones" class="form-check-label">
-                      Acepto las condiciones
+                      Acepto las condiciones *
                     </label>
                   </div>
                 </div>
