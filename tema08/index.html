@@ -53,7 +53,7 @@
       <div class="col-12 col-lg-7">
         <section class="card shadow-sm">
           <div class="card-body">
-            <form id="inscripcion" action="recibido.html" method="get">
+            <form novalidate id="inscripcion" action="recibido.html" method="get">
 
               <fieldset class="mb-4">
                 <legend class="fs-5 border-bottom pb-1">Tus datos</legend>
@@ -70,21 +70,22 @@
                   <div class="mb-3 col-md-6">
                     <label for="email" class="form-label">Correo electrónico</label>
                     <input type="email" id="email" name="email" class="form-control" autocomplete="email" required
-                      minlength="5" maxlength="254" pattern="">
+                      minlength="5" maxlength="254"  title="Correo, con longitud mínima de 5 y maxima de
+                      254">
                     <div class="invalid-feedback"></div>
                   </div>
 
                   <div class="mb-3 col-md-6">
                     <label for="remail" class="form-label">Repite el correo</label>
                     <input type="email" id="email2" class="form-control" autocomplete="email" required minlength="5"
-                      maxlength="254" pattern="">
+                      maxlength="254"  title="Repetir email, con mismas restricciones que antes">
                     <div class="invalid-feedback"></div>
                   </div>
 
                   <div class="mb-3 col-md-6">
                     <label for="telefono" class="form-label">Teléfono</label>
-                    <input type="tel" id="" name="" class="form-control" autocomplete="telefono" required minlength="9"
-                      maxlength="9" pattern="[6789][0-9]{8}">
+                    <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="telefono" required minlength="9"
+                      maxlength="9" pattern="[6789][0-9]{8}"  title="Telefono">
                     <div class="invalid-feedback"></div>
                   </div>
 

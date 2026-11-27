@@ -1,5 +1,5 @@
 /*
-  Tarea 8 · DWEC · [Tu nombre y apellidos]
+  Tarea 8 · DWEC · David Martínez Castro
   recibido.html: lee lo que ha llegado por GET y lo pinta en la tabla.
   En una web real esto lo haría el servidor; aquí lo hacemos en el navegador para verlo.
 */
@@ -7,13 +7,26 @@
 console.log("recibido.js cargado");
 
 // location.search es la parte de la URL desde el ?, por ejemplo "?nombre=Luc%C3%ADa&taller=html"
+const consulta = document.querySelector("#consulta");
+consulta.textContent = location.search;
 console.log("Ha llegado:", location.search);
 
 // URLSearchParams la separa en pares nombre → valor y decodifica las tildes y los espacios.
 // El modelo: un dato suelto, por su name
 const parametros = new URLSearchParams(location.search);
 console.log("nombre =", parametros.get("nombre"));
-
+if (parametros !== ""){
+const datos = document.querySelector("#datos");
+for (parametro of parametros){
+  const fila = document.createElement("tr");
+  const columna = document.createElement("td");
+  columna.textContent = parametro;
+  fila.append(columna);
+  datos.append(fila);
+}
+} else {
+  alert("No han llegado parametros.")
+}
 // TODO: escribe location.search en #consulta (o «(nada)» si está vacío).
 // TODO: recorre los parámetros con for (const [campo, valor] of parametros) y añade a #datos una fila <tr>
 //       por par: un <th> con el campo y un <td> con el valor (textContent: son datos de fuera, nada de innerHTML).
