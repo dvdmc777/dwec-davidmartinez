@@ -94,6 +94,9 @@ form.addEventListener("submit", (e) => {
   // TODO 4: si alguno ha fallado, pon el foco en el primero (focus()) y no sigas (return).
   // TODO 5: si todo está bien, envíalo de verdad: e.target.submit().
   e.preventDefault();
+
+  comprobarCorreos();
+
   const campos = e.target.querySelectorAll("input, select, textarea");
   let primerError = null;
   campos.forEach((campo) => {
@@ -101,13 +104,13 @@ form.addEventListener("submit", (e) => {
       quitarError(campo);
     } else {
       mostrarError(campo, mensajeDe(campo));
-      if (primerError === null) {
+      if (primerError ===null) {
         primerError = campo;
       }
     }
   });
 
-  if (primerError !== null) {
+  if (primerError!==null) {
     primerError.focus();
     return;
   }
@@ -134,14 +137,58 @@ form.addEventListener("submit", (e) => {
 //       si campo.checkValidity() ya es true.
 
 // TODO: con el evento "reset" del formulario, quita los errores y vuelve a poner el contador a 0 y el nivel a 5.
+// Seleccionamos los elementos
 
 
-// ============================================================
-// Ejercicio 6 · Resumen con FormData
-// ============================================================
+//contador de letras en comentarios:
+const comentarios = document.querySelector("#comentarios");
+const contador = document.querySelector("#contador");
 
-// TODO: con el evento "click" de #verResumen:
-//       · const datos = new FormData(form);
-//       · recórrelo con for (const [campo, valor] of datos) y pinta un <li class="list-group-item"> por par
-//         en #resumen (createElement y textContent; si el valor está vacío, «(vacío)»);
-//       · escribe en #avisoResumen cuántos datos hay y por qué falta «Repite el correo».
+const nivel = document.querySelector("#nivel");
+const valorNivel = document.querySelector("#valorNivel");
+
+comentarios.addEventListener("input", ()=> {
+  contador.textContent = `${comentarios.value.length} de ${comentarios.maxLength} caracteres`;
+});
+
+nivel.addEventListener("input",() => {
+  valorNivel.textContent = nivel.value;
+});
+
+//comprobar correos:
+function comprobarCorreos() {
+  const email = document.querySelector("#email");
+  const email2 = document.querySelector("#email2");
+
+  if (email.value !== email2.value) {
+    email2.setCustomValidity("Los dos correos no coinciden.");
+  } else {
+    email2.setCustomValidity("");
+  }
+}
+
+const email = document.querySelector("#email");
+const email2 = document.querySelector("#email2");
+
+email.addEventListener("input", comprobarCorreos);
+email2.addEventListener("input", comprobarCorreos);
+
+//que desaparezcan los errores:
+const campos = form.querySelectorAll("input, select, textarea");
+campos.forEach((campo)=>{
+  campo.addEventListener("input",() => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    }
+  });
+});
+
+
+//botón de borrar:
+form.addEventListener("reset", () => {
+  campos.forEach((campo) => {
+    quitarError(campo);
+  });
+  contador.textContent = "0 de 300 caracteres";
+  valorNivel.textContent = "5";
+});
