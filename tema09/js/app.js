@@ -116,9 +116,30 @@ teclas.addEventListener("keydown", (e) => {
 //       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
 //       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
 
+const soloCifras = document.querySelector("#soloCifras");
+const aviso2 = document.querySelector("#aviso2");
+
+soloCifras.addEventListener("keydown", (e) => {
+  if (e.key.length === 1 && isNaN(e.key) && !e.ctrlKey){
+    e.preventDefault();
+    aviso2.textContent =  e.key + " no es una cifra: no se escribe";
+  } else {
+    aviso2.textContent =  "";
+  }
+});
+
 // TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
 //       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape"){
+    limpiarRegistro1();
+    registro3.textContent = "";
+    teclas.value = "";
+    tecla.textContent = "-";
+    codigo.textContent = "-";
+  }
+});
 
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
