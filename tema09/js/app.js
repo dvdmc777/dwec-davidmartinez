@@ -171,6 +171,21 @@ function anotar3(e, fase) {
 //         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
 //         registro3.lastElementChild.append(" → stopPropagation()").
 
+const exterior = document.querySelector("#exterior");
+const medio = document.querySelector("#medio");
+const interior = document.querySelector("#interior");
+
+const etiquetas = [exterior, medio, interior];
+etiquetas.forEach((etiqueta) => {
+  etiqueta.addEventListener("click", (e)=>{
+
+  });
+  etiqueta.addEventListener("click", (e)=>{
+    if (verCaptura.checked){
+      anotar3(e,"captura")
+    }
+  }, true);
+});
 
 // ============================================================
 // Ejercicio 4 · Delegación: un solo manejador para toda la lista
