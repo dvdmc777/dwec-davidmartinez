@@ -1,5 +1,5 @@
 /*
-  Tarea 9 · DWEC · [Tu nombre y apellidos]
+  Tarea 9 · DWEC · David Martínez Castro
   Laboratorio de eventos.
 
   Cómo usar esta plantilla:
@@ -43,12 +43,35 @@ function formaAtributo() {
 // TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
 //       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
 //       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+const btnPropiedad = document.querySelector("#btnPropiedad");
 
+btnPropiedad.onclick = () => {
+  anotar1("propiedad onclick 1","primer manejador");
+};
+
+btnPropiedad.onclick = () => {
+  anotar1("propiedad onclick 2","segundo manejador");
+};
 // TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+const btnListener = document.querySelector("#btnListener");
+
+btnListener.addEventListener("click", () => {
+  anotar1("propiedad onclick 1","primer manejador");
+});
+
+btnListener.addEventListener("click", () => {
+  anotar1("propiedad onclick 2","segundo manejador");
+});
 
 // TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
 //       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
 //       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
+const btnUnaVez = document.querySelector("#btnUnaVez");
+
+btnUnaVez.addEventListener("click", (e) => {
+  e.currentTarget.textContent = "Ya no responde";
+  anotar1("propiedad addEventListener:","solo una vez");
+}, {once: true});
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
@@ -56,7 +79,10 @@ function limpiarRegistro1() {
 }
 
 // TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
-
+const limpiar1 = document.querySelector("#limpiar1");
+limpiar1.addEventListener("click", ()=>{
+  limpiarRegistro1();
+});
 
 // ============================================================
 // Ejercicio 2 · Teclado
@@ -74,6 +100,16 @@ function marcar(etiqueta, pulsada) {
 
 // TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
 //       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
+
+teclas.addEventListener("keydown", (e) => {
+  tecla.textContent = e.key;
+  codigo.textContent = e.code;
+  
+  marcar(document.querySelector("#mayus"), e.shiftKey);
+  marcar(document.querySelector("#ctrl"), e.ctrlKey);
+  marcar(document.querySelector("#alt"), e.altKey);
+  console.log(e.key, e.code);
+});
 
 // TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
 //       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
