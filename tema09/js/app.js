@@ -46,21 +46,21 @@ function formaAtributo() {
 const btnPropiedad = document.querySelector("#btnPropiedad");
 
 btnPropiedad.onclick = () => {
-  anotar1("propiedad onclick 1","primer manejador");
+  anotar1("propiedad onclick 1", "primer manejador");
 };
 
 btnPropiedad.onclick = () => {
-  anotar1("propiedad onclick 2","segundo manejador");
+  anotar1("propiedad onclick 2", "segundo manejador");
 };
 // TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
 const btnListener = document.querySelector("#btnListener");
 
 btnListener.addEventListener("click", () => {
-  anotar1("propiedad onclick 1","primer manejador");
+  anotar1("propiedad onclick 1", "primer manejador");
 });
 
 btnListener.addEventListener("click", () => {
-  anotar1("propiedad onclick 2","segundo manejador");
+  anotar1("propiedad onclick 2", "segundo manejador");
 });
 
 // TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
@@ -70,8 +70,8 @@ const btnUnaVez = document.querySelector("#btnUnaVez");
 
 btnUnaVez.addEventListener("click", (e) => {
   e.currentTarget.textContent = "Ya no responde";
-  anotar1("propiedad addEventListener:","solo una vez");
-}, {once: true});
+  anotar1("propiedad addEventListener:", "solo una vez");
+}, { once: true });
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
@@ -80,7 +80,7 @@ function limpiarRegistro1() {
 
 // TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
 const limpiar1 = document.querySelector("#limpiar1");
-limpiar1.addEventListener("click", ()=>{
+limpiar1.addEventListener("click", () => {
   limpiarRegistro1();
 });
 
@@ -104,7 +104,7 @@ function marcar(etiqueta, pulsada) {
 teclas.addEventListener("keydown", (e) => {
   tecla.textContent = e.key;
   codigo.textContent = e.code;
-  
+
   marcar(document.querySelector("#mayus"), e.shiftKey);
   marcar(document.querySelector("#ctrl"), e.ctrlKey);
   marcar(document.querySelector("#alt"), e.altKey);
@@ -120,11 +120,11 @@ const soloCifras = document.querySelector("#soloCifras");
 const aviso2 = document.querySelector("#aviso2");
 
 soloCifras.addEventListener("keydown", (e) => {
-  if (e.key.length === 1 && isNaN(e.key) && !e.ctrlKey){
+  if (e.key.length === 1 && isNaN(e.key) && !e.ctrlKey) {
     e.preventDefault();
-    aviso2.textContent =  e.key + " no es una cifra: no se escribe";
+    aviso2.textContent = e.key + " no es una cifra: no se escribe";
   } else {
-    aviso2.textContent =  "";
+    aviso2.textContent = "";
   }
 });
 
@@ -132,7 +132,7 @@ soloCifras.addEventListener("keydown", (e) => {
 //       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape"){
+  if (e.key === "Escape") {
     limpiarRegistro1();
     registro3.textContent = "";
     teclas.value = "";
@@ -177,17 +177,17 @@ const interior = document.querySelector("#interior");
 
 const etiquetas = [exterior, medio, interior];
 etiquetas.forEach((etiqueta) => {
-  etiqueta.addEventListener("click", (e)=>{
-    if (pararEnMedio.checked && e.currentTarget.id === "medio"){
+  etiqueta.addEventListener("click", (e) => {
+    if (pararEnMedio.checked && e.currentTarget.id === "medio") {
       e.stopPropagation();
       registro3.lastElementChild.append(" → stopPropagation()");
     } else {
-    anotar3(e,"burbujeo");
+      anotar3(e, "burbujeo");
     }
   });
-  etiqueta.addEventListener("click", (e)=>{
-    if (verCaptura.checked){
-      anotar3(e,"captura")
+  etiqueta.addEventListener("click", (e) => {
+    if (verCaptura.checked) {
+      anotar3(e, "captura")
     }
   }, true);
 });
@@ -208,22 +208,67 @@ function actualizarTotal() {
 // TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
 //       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
 //       Ojo: sin addEventListener. De los clics ya se encarga la lista.
+/*
+<li class="list-group-item d-flex align-items-center gap-2">
+                <span class="flex-grow-1">Probar la expresión del DNI en regex101</span>
+                <button type="button" class="btn-close" aria-label="Borrar"></button>
+              </li>
+              */
 function crearIdea(texto) {
-
+  const li = document.createElement("li");
+  const  span = document.createElement("span");
+  const button = document.createElement("button");
+  li.classList.add("list-group-item","d-flex","align-items-center","gap-2");
+  span.classList.add("flex-grow-1");
+  span.textContent= texto;
+  button.classList.add("btn-close");
+  button.type = "button";
+  button.ariaLabel = "Borrar";
+  li.append(span);
+  li.append(button);
+  ideas.append(li);
 }
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
 //       e.target.reset() y llama a actualizarTotal().
 //       Y al escribir en #idea (evento input), quítale "is-invalid".
-
+const formIdea = document.querySelector("#formIdea");
+formIdea.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (idea.value.trim() === ""){
+    idea.classList.add("is-invalid");
+  } else {
+    idea.classList.remove("is-invalid");
+    crearIdea(idea.value);
+    console.log("creada")
+    e.target.reset();
+    actualizarTotal();
+  }
+});
+idea.addEventListener("keydown", (e)=>{
+  if(e.key){
+    idea.classList.remove("is-invalid");
+  }
+});
 // TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
 //       · const li = e.target.closest("li"); si es null, no hagas nada;
 //       · si lo pulsado (e.target) tiene la clase "btn-close", borra el li con remove();
 //       · si no, alterna en el li las clases "text-decoration-line-through" y "text-body-secondary";
 //       · al final, actualizarTotal().
 //       Comprueba que funciona igual con las dos ideas del HTML que con las que añades.
-
+ideas.addEventListener("click", (e)=>{
+  const li = e.target.closest("li");
+  if(li !== null){
+    if (e.target.classList.contains("btn-close")){
+      li.remove();
+    } else {
+      li.classList.toggle("text-decoration-line-through");
+      li.classList.toggle("text-body-secondary");
+    }
+    actualizarTotal();
+  }
+})
 actualizarTotal();
 
 
