@@ -178,7 +178,12 @@ const interior = document.querySelector("#interior");
 const etiquetas = [exterior, medio, interior];
 etiquetas.forEach((etiqueta) => {
   etiqueta.addEventListener("click", (e)=>{
-
+    if (pararEnMedio.checked && e.currentTarget.id === "medio"){
+      e.stopPropagation();
+      registro3.lastElementChild.append(" → stopPropagation()");
+    } else {
+    anotar3(e,"burbujeo");
+    }
   });
   etiqueta.addEventListener("click", (e)=>{
     if (verCaptura.checked){
