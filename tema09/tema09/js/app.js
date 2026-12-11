@@ -56,11 +56,11 @@ btnPropiedad.onclick = () => {
 const btnListener = document.querySelector("#btnListener");
 
 btnListener.addEventListener("click", () => {
-  anotar1("propiedad onclick 1", "primer manejador");
+  anotar1("propiedad addEventListener 1", "primer manejador");
 });
 
 btnListener.addEventListener("click", () => {
-  anotar1("propiedad onclick 2", "segundo manejador");
+  anotar1("propiedad addEventListener 2", "segundo manejador");
 });
 
 // TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
@@ -70,7 +70,7 @@ const btnUnaVez = document.querySelector("#btnUnaVez");
 
 btnUnaVez.addEventListener("click", (e) => {
   e.currentTarget.textContent = "Ya no responde";
-  anotar1("propiedad addEventListener:", "solo una vez");
+  anotar1("propiedad addEventListener: ", "solo una vez");
 }, { once: true });
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
@@ -120,7 +120,7 @@ const soloCifras = document.querySelector("#soloCifras");
 const aviso2 = document.querySelector("#aviso2");
 
 soloCifras.addEventListener("keydown", (e) => {
-  if (e.key.length === 1 && isNaN(e.key) && !e.ctrlKey) {
+  if ((e.key.length === 1 && isNaN(e.key) && !e.ctrlKey)) {
     e.preventDefault();
     aviso2.textContent = e.key + " no es una cifra: no se escribe";
   } else {
@@ -180,6 +180,7 @@ etiquetas.forEach((etiqueta) => {
   etiqueta.addEventListener("click", (e) => {
     if (pararEnMedio.checked && e.currentTarget.id === "medio") {
       e.stopPropagation();
+      anotar3(e, "burbujeo");
       registro3.lastElementChild.append(" → stopPropagation()");
     } else {
       anotar3(e, "burbujeo");
@@ -240,7 +241,7 @@ formIdea.addEventListener("submit", (e) => {
     idea.classList.add("is-invalid");
   } else {
     idea.classList.remove("is-invalid");
-    crearIdea(idea.value);
+    crearIdea(idea.value.trim());
     console.log("creada")
     e.target.reset();
     actualizarTotal();
@@ -279,7 +280,7 @@ const REGLAS = {
   dni: /^[0-9]{8}[A-Z]$/i,
   cp: /^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/,
   telefono: /^[6-9]\d{8}$/,
-  matricula: /^\d{4} ?[B-DF-HJ-NP-TV-Z]{3}$/,
+  matricula: /^\d{4} ?[B-DF-HJ-NPR-TV-Z]{3}$/,
   correo: /^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$/                                   // ya está hecha: es el modelo
   // TODO: cp: cinco cifras y, al principio, una provincia de 01 a 52. Pista: tres posibilidades
   //       entre paréntesis y separadas por | : 0 y una cifra de 1 a 9, de 1 a 4 y cualquier cifra, 5 y de 0 a 2.
@@ -317,7 +318,11 @@ const texto5 = document.querySelector("#texto5");
 const resultado5 = document.querySelector("#resultado5");
 const aviso5 = document.querySelector("#aviso5");
 ocultar.addEventListener("click", () => {
-  let contador = texto5.textContent.match(expreg);
+  let contador = texto5.value.match(expreg);
+  if (contador === null){
+    aviso5.textContent = "Teléfonos ocultados: " + 0;
+    return;
+  }
   resultado5.textContent = texto5.textContent.replace(/[6789][0-9]{8}/g, "*********");
   aviso5.textContent = "Teléfonos ocultados: " + contador.length;
 });
@@ -389,7 +394,7 @@ function mostrarPreferencias() {
   }
   
   nombre !==null ? nombre6.value=nombre : nombre6.Value="";
-  nombre!==null ? saludo.textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`:"No hay preferencias guardadas.";
+  nombre!==null ? saludo.textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`: saludo.textContent ="No hay preferencias guardadas.";
   console.log(document.cookie);
   document.cookie!== "" ?  verCookies.textContent=document.cookie : verCookies.textContent="(vacío)";
 }
@@ -404,6 +409,7 @@ formPrefs.addEventListener("submit", (e)=>{
     nombre6.classList.add("is-invalid");
     return;
   } else {
+    nombre6.classList.remove("is-invalid");
     guardarCookie("nombre",nombre6.value);
     const seleccionado = document.querySelector("[name='tema']:checked").value;
     guardarCookie("tema", seleccionado);
