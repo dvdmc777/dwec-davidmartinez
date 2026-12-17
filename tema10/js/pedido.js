@@ -13,18 +13,18 @@ export class Pedido {
   // Singleton (viene hecho): pida quien lo pida, siempre el mismo pedido
   // ============================================================
 
-  static instancia = null;                     // propiedad de la clase, no de cada pedido
+  static instancia = null;
 
   static obtener() {
     if (Pedido.instancia === null) {
-      Pedido.instancia = new Pedido();         // solo la primera vez
+      Pedido.instancia = new Pedido();    
     }
     return Pedido.instancia;
   }
 
   constructor() {
     this.bebidas = [];
-    this.observadores = [];                    // las funciones a las que hay que avisar
+    this.observadores = [];                   
   }
 
 
@@ -33,19 +33,15 @@ export class Pedido {
   // ============================================================
 
   suscribir(observador) {
-    // TODO: guarda la función observador en el array this.observadores (con push).
     this.observadores.push(observador);
     this.notificar();
   }
 
   notificar() {
-    // TODO: llama a cada observador pasándole el pedido. Con forEach y una flecha:
-    //       this.observadores.forEach((observador) => observador(this));
     this.observadores.forEach((observador) => observador(this));
   }
 
 
-  // Ya están hechos: los cambios del pedido. Cada uno avisa al terminar
   anadir(bebida) {
     this.bebidas.push(bebida);
     this.notificar();

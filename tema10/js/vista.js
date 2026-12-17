@@ -5,12 +5,10 @@
   Viene hecho, menos tu observador firmar(), al final (ejercicio 3).
 */
 
-// 1.4 → "1,40 €"
 export function formatearPrecio(euros) {
   return euros.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
 }
 
-// La lista de bebidas, con su botón para quitarla, y el total
 export function pintarPedido(pedido) {
   const lista = document.querySelector("#lineas");
   lista.textContent = "";
@@ -38,7 +36,7 @@ export function pintarPedido(pedido) {
     quitar.type = "button";
     quitar.classList.add("btn-close");
     quitar.setAttribute("aria-label", "Quitar");
-    quitar.dataset.posicion = posicion;        // data-posicion="0", "1"…: el controlador sabe cuál quitar
+    quitar.dataset.posicion = posicion;     
 
     li.append(nombre, precio, quitar);
     lista.append(li);
@@ -47,18 +45,15 @@ export function pintarPedido(pedido) {
   document.querySelector("#total").textContent = formatearPrecio(pedido.total());
 }
 
-// "1 bebida", "3 bebidas"
 function cuantas(pedido) {
   const n = pedido.bebidas.length;
   return n === 1 ? "1 bebida" : `${n} bebidas`;
 }
 
-// El contador de la cabecera del pedido
 export function pintarContador(pedido) {
   document.querySelector("#contador").textContent = cuantas(pedido);
 }
 
-// Una línea en el registro de avisos, con la hora (las más nuevas, arriba; como mucho, seis)
 export function anotar(pedido) {
   const registro = document.querySelector("#registro");
   const hora = new Date().toLocaleTimeString("es-ES");
@@ -70,10 +65,6 @@ export function anotar(pedido) {
   }
 }
 
-
-// TODO (ejercicio 3): tu observador. Escribe y exporta la función firmar(pedido), que escriba en #firma
-//       «Te atiende [tu nombre] · 3 bebidas». Para el número de bebidas, usa cuantas(pedido), que está arriba.
-//       Pista: como en pintarContador, con document.querySelector("#firma").textContent = `…`;
 export function firmar(pedido){
   const firma = document.querySelector("#firma");
   firma.textContent = "Te atiende David ·  "+cuantas(pedido);

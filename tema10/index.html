@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Cambia los huecos por tu nombre: «Cafetería de Lucía · Lucía Martín Pérez» -->
   <title>Cafetería de David · David Martínez Castro</title>
 
-  <!-- CSS de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Iconos de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Tu JavaScript. TODO (ejercicio 1): cámbialo por un módulo, type="module", y quita defer -->
   <script src="js/app.js" type="module"></script>
 </head>
+
 <body>
 
   <!--
@@ -37,7 +35,8 @@
   <header class="bg-body-tertiary border-bottom py-4 mb-4">
     <div class="container">
       <h1 class="h2 mb-1"><i class="bi bi-cup-hot"></i> Cafetería de David</h1>
-      <p class="lead mb-0 text-body-secondary">Una carta, un pedido y cuatro módulos: Factoría, Decorador, Singleton y Observador, organizados como MVC.</p>
+      <p class="lead mb-0 text-body-secondary">Una carta, un pedido y cuatro módulos: Factoría, Decorador, Singleton y
+        Observador, organizados como MVC.</p>
     </div>
   </header>
 
@@ -65,12 +64,9 @@
                   <label class="form-check-label" for="bebidaChocolate">Chocolate · 1,50 €</label>
                 </div>
                 <div class="form-check">
-                  <input class="form-check-input" type="radio" name="bebida" id="bebidaEspecial" value="especial" >
+                  <input class="form-check-input" type="radio" name="bebida" id="bebidaEspecial" value="especial">
                   <label class="form-check-label" for="bebidaEspecial">Especial David 1,50€</label>
                 </div>
-                <!-- TODO (ejercicio 2): copia el bloque del chocolate y conviértelo en tu bebida especial:
-                     id="bebidaEspecial", value="especial" (el mismo texto que el case de crearBebida),
-                     el for del label igual que el id y el texto «Especial [tu nombre] · [su precio] €». -->
               </fieldset>
               <fieldset class="mb-3">
                 <legend class="fs-6 fw-semibold">Extras</legend>
@@ -86,14 +82,13 @@
                   <input class="form-check-input" type="checkbox" name="extra" id="extraNata" value="nata">
                   <label class="form-check-label" for="extraNata">Nata · +0,40 €</label>
                 </div>
-                <!-- TODO (ejercicio 2): copia el bloque de la nata y conviértelo en tu extra:
-                     id="extra[TuExtra]", value con el nombre que le das en DECORADORES y el texto «[Tu extra] · +[su precio] €». -->
-                 <div class="form-check">
+                <div class="form-check">
                   <input class="form-check-input" type="checkbox" name="extra" id="extraCanela" value="canela">
                   <label class="form-check-label" for="extraCanela">Canela · +0,50 €</label>
                 </div>
-                    </fieldset>
-              <button type="submit" class="btn btn-success w-100"><i class="bi bi-plus-lg"></i> Añadir al pedido</button>
+              </fieldset>
+              <button type="submit" class="btn btn-success w-100"><i class="bi bi-plus-lg"></i> Añadir al
+                pedido</button>
             </form>
           </div>
         </section>
@@ -109,7 +104,8 @@
           <ul id="lineas" class="list-group list-group-flush"></ul>
           <div class="card-footer d-flex align-items-center gap-2">
             <span class="fw-semibold">Total: <span id="total">0,00 €</span></span>
-            <button type="button" id="vaciar" class="btn btn-outline-danger btn-sm ms-auto"><i class="bi bi-trash"></i> Vaciar</button>
+            <button type="button" id="vaciar" class="btn btn-outline-danger btn-sm ms-auto"><i class="bi bi-trash"></i>
+              Vaciar</button>
           </div>
           <!-- Aquí escribirá su firma tu observador firmar() de vista.js (ejercicio 3) -->
           <div id="firma" class="card-body py-2 border-top small text-body-secondary"></div>
@@ -128,4 +124,5 @@
   </main>
 
 </body>
+
 </html>
