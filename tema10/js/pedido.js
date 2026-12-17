@@ -34,11 +34,14 @@ export class Pedido {
 
   suscribir(observador) {
     // TODO: guarda la función observador en el array this.observadores (con push).
+    this.observadores.push(observador);
+    this.notificar();
   }
 
   notificar() {
     // TODO: llama a cada observador pasándole el pedido. Con forEach y una flecha:
     //       this.observadores.forEach((observador) => observador(this));
+    this.observadores.forEach((observador) => observador(this));
   }
 
 
