@@ -1,5 +1,5 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · David Martínez Castro
   vista.js: la VISTA. Solo pinta: recibe el pedido y lo enseña en la página.
   Las funciones pintar… y anotar son observadores: se suscriben al pedido en app.js.
   Viene hecho, menos tu observador firmar(), al final (ejercicio 3).
@@ -76,5 +76,5 @@ export function anotar(pedido) {
 //       Pista: como en pintarContador, con document.querySelector("#firma").textContent = `…`;
 export function firmar(pedido){
   const firma = document.querySelector("#firma");
-  firma.textContent = "Te atiende David ·  "+cuantas(pedido)+" bebidas";
+  firma.textContent = "Te atiende David ·  "+cuantas(pedido);
 }
